@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KC Productos & Servicios Industriales S.A.C.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    
+    :root {
+      --rojo: #FF0000;
+      --rojo-oscuro: #cc0000;
+      --blanco: #ffffff;
+      --gris-claro: #f8f9fa;
+      --gris-medio: #e9ecef;
+      --gris-oscuro: #1a1a1a;
+      --texto: #333333;
+    }
+    
+    body {
+      background: var(--blanco);
+      color: var(--texto);
+      overflow: hidden;
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .welcome-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      background: var(--blanco);
+    }
+
+    /* Logo optimizado pero manteniendo tamaño */
+    .logo-container {
+      position: relative;
+      width: 85vmin;
+      height: 85vmin;
+      max-width: 700px;
+      max-height: 700px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .logo-expand {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Animaciones simplificadas */
+    .logo-piece {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: var(--blanco);
+      border: 4px solid var(--rojo);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: pieceExpand 2s ease-out forwards;
+      opacity: 0;
+    }
+
+    .logo-piece:nth-child(1) { animation-delay: 0.2s; }
+    .logo-piece:nth-child(2) { animation-delay: 0.4s; }
+    .logo-piece:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes pieceExpand {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      50% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 0;
+      }
+    }
+
+    .main-logo {
+      width: 80%;
+      max-width: 600px;
+      height: auto;
+      /* Efectos reducidos pero manteniendo impacto visual */
+      filter: 
+        drop-shadow(0 10px 30px rgba(255, 0, 0, 0.4))
+        drop-shadow(0 0 50px rgba(255, 0, 0, 0.3));
+      animation: logoReveal 1.5s ease-out 0.8s forwards;
+      opacity: 0;
+      transform: scale(0.8);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Placeholder optimizado */
+    .logo-placeholder {
+      width: 80%;
+      max-width: 600px;
+      height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(255, 0, 0, 0.05));
+      border: 2px dashed rgba(255, 0, 0, 0.3);
+      border-radius: 15px;
+      color: var(--rojo);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem;
+      text-align: center;
+      animation: logoReveal 1.5s ease-out 0.8s forwards;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    .logo-placeholder .icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .logo-placeholder .text {
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    @keyframes logoReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .enter-button {
+      padding: 20px 60px;
+      background: var(--blanco);
+      color: var(--rojo);
+      border: 3px solid var(--rojo);
+      border-radius: 30px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      animation: buttonSlide 1s ease-out 1.8s forwards;
+      opacity: 0;
+      transform: translateY(40px);
+      box-shadow: 
+        0 8px 25px rgba(255, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    @keyframes buttonSlide {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .enter-button:hover {
+      background: var(--rojo);
+      color: var(--blanco);
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 
+        0 15px 40px rgba(255, 0, 0, 0.5);
+      letter-spacing: 4px;
+    }
+
+    /* Partículas reducidas y optimizadas */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--rojo);
+      border-radius: 50%;
+      animation: particleFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes particleFloat {
+      0%, 100% {
+        transform: translate(0, 0);
+        opacity: 0;
+      }
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    .background-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80vmax;
+      height: 80vmax;
+      background: radial-gradient(
+        circle,
+        rgba(255, 0, 0, 0.03) 0%,
+        rgba(255, 0, 0, 0.01) 30%,
+        transparent 70%
+      );
+      z-index: -1;
+    }
+
+    /* Responsive optimizado */
+    @media (min-width: 1600px) {
+      .logo-container {
+        max-width: 800px;
+        max-height: 800px;
+      }
+      
+      .main-logo {
+        max-width: 700px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .logo-container {
+        max-width: 750px;
+        max-height: 750px;
+      }
+      
+      .main-logo {
+        max-width: 650px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .logo-container {
+        width: 80vmin;
+        height: 80vmin;
+        max-width: 500px;
+        max-height: 500px;
+        margin-bottom: 30px;
+      }
+      
+      .main-logo {
+        width: 75%;
+        max-width: 400px;
+      }
+      
+      .enter-button {
+        padding: 18px 50px;
+        font-size: 1.3rem;
+        letter-spacing: 2px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-container {
+        width: 75vmin;
+        height: 75vmin;
+        max-width: 350px;
+        max-height: 350px;
+        margin-bottom: 25px;
+      }
+      
+      .main-logo {
+        width: 70%;
+        max-width: 300px;
+      }
+      
+      .enter-button {
+        padding: 15px 40px;
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .logo-container {
+        width: 70vmin;
+        height: 70vmin;
+        max-width: 300px;
+        max-height: 300px;
+        margin-bottom: 20px;
+      }
+      
+      .main-logo {
+        width: 65%;
+        max-width: 250px;
+      }
+      
+      .enter-button {
+        padding: 12px 35px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome-container" id="welcomeScreen">
+    <div class="background-glow"></div>
+    
+    <div class="particles" id="particles"></div>
+    
+    <div class="logo-container">
+      <div class="logo-expand">
+        <div class="logo-piece"></div>
+        <div class="logo-piece"></div>
+        <div class="logo-piece"></div>
+        
+        <!-- NUEVO NOMBRE: logo_entrada.png -->
+        <img src="images/logo_entrada.png" alt="KC Productos & Servicios Industriales S.A.C." class="main-logo" 
+             onerror="this.style.display='none'; document.getElementById('logoPlaceholder').style.display='flex';">
+        
+        <!-- Placeholder que se muestra si la imagen falla -->
+        <div id="logoPlaceholder" class="logo-placeholder" style="display: none;">
+          <div class="icon">🖼️</div>
+          <div>logo_entrada.png</div>
+          <div class="text">Sube tu logo con este nombre</div>
+        </div>
+      </div>
+    </div>
+    
+    <button class="enter-button" id="enterButton">ENTRAR</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const welcomeScreen = document.getElementById('welcomeScreen');
+      const enterButton = document.getElementById('enterButton');
+      const particles = document.getElementById('particles');
+      const mainLogo = document.querySelector('.main-logo');
+
+      // Partículas reducidas para mejor rendimiento
+      function createParticles() {
+        for (let i = 0; i < 12; i++) { // Reducido de 20 a 12
+          const particle = document.createElement('div');
+          particle.className = 'particle';
+          
+          const size = Math.random() * 8 + 3; // Tamaño reducido
+          particle.style.width = size + 'px';
+          particle.style.height = size + 'px';
+          
+          particle.style.left = Math.random() * 100 + '%';
+          particle.style.top = Math.random() * 100 + '%';
+          particle.style.animationDelay = Math.random() * 4 + 's';
+          particle.style.opacity = Math.random() * 0.3;
+          particle.style.background = `rgba(255, 0, 0, ${Math.random() * 0.4})`;
+          
+          particles.appendChild(particle);
+        }
+      }
+
+      createParticles();
+
+      function redirectToMainSite() {
+        welcomeScreen.style.transition = 'all 0.8s ease';
+        welcomeScreen.style.opacity = '0';
+        welcomeScreen.style.transform = 'scale(1.2)';
+        
+        setTimeout(() => {
+          window.location.href = 'inicio.html';
+        }, 800);
+      }
+
+      enterButton.addEventListener('click', function() {
+        this.style.transform = 'scale(0.95)';
+        this.style.background = 'var(--rojo)';
+        this.style.color = 'var(--blanco)';
+        
+        setTimeout(() => {
+          redirectToMainSite();
+        }, 150);
+      });
+
+      // Verificar si la imagen se cargó correctamente
+      if (mainLogo) {
+        mainLogo.addEventListener('load', function() {
+          // Imagen cargada correctamente
+        });
+        
+        mainLogo.addEventListener('error', function() {
+          // La imagen no se cargó
+          this.style.display = 'none';
+          document.getElementById('logoPlaceholder').style.display = 'flex';
+        });
+      }
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+          redirectToMainSite();
+        }
+      });
+
+      // Efecto hover simplificado para el logo
+      if (mainLogo) {
+        mainLogo.addEventListener('mouseenter', function() {
+          this.style.transform = 'scale(1.08)';
+        });
+
+        mainLogo.addEventListener('mouseleave', function() {
+          this.style.transform = 'scale(1)';
+        });
+      }
+
+      // Inicialización suave
+      setTimeout(() => {
+        welcomeScreen.style.opacity = '1';
+      }, 100);
+    });
+  </script>
+</body>
+</html>
